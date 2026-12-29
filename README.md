@@ -45,7 +45,7 @@ Open with the point of the note, then use `##` headings for the sections.
 3. Optional: add `updatedDate: 2026-12-30` if you revise the post later.
 4. Run `npm run build` and check `/posts/my-new-note`.
 
-Known cover art exists for the first four posts. A new slug gets a simple fallback cover until you add artwork in `src/components/PostCover.astro`.
+Each published post has cover art in `src/components/PostCover.astro`. A new slug gets a simple fallback cover until you add artwork there.
 
 ## Posts
 
@@ -53,5 +53,9 @@ Known cover art exists for the first four posts. A new slug gets a simple fallba
 - Installing Omarchy, step by step
 - Essential Hyprland keybindings and a daily workflow in Omarchy
 - Customising themes and dotfiles in Omarchy
+- Omarchy on Apple Silicon: which Macs work now
+- The best Omarchy plugins from the second plugin competition
+- How to install Omarchy on a Raspberry Pi 5
+- Share one local AI model across your Omarchy machines with Tailscale
 
 Facts in the posts were checked against the [Omarchy manual](https://omarchy.org/manual/) and the source at [github.com/omacom/omarchy](https://github.com/omacom/omarchy).

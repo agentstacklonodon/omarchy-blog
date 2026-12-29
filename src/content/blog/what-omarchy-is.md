@@ -70,6 +70,6 @@ If this is the first time the name has made sense, the next useful pages are the
 - [Hotkeys](https://omarchy.org/manual/hotkeys/) for the full map
 - [Themes](https://omarchy.org/manual/themes/) and [Dotfiles](https://omarchy.org/manual/dotfiles/) for making the machine yours
 
-The source lives at [github.com/omacom/omarchy](https://github.com/omacom/omarchy). Older links still use `basecamp/omarchy`. The manual in that repository is the authoritative source for the chapters published on the site.
+The source lives at [github.com/omacom/omarchy](https://github.com/omacom/omarchy). Older links to `basecamp/omarchy` now resolve to that repository. The manual in that repository is the authoritative source for the chapters published on the site.
 
 Omarchy is not magic, and it is not finished in the sense that a locked-down consumer OS is finished. It is a chosen set of defaults on top of a system you are allowed to open. That is the part people are responding to: a Linux desktop that looks decided, installs quickly, and still expects you to become the sort of person who can change it.
