@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { remarkKeys } from './src/lib/remark-keys.mjs';
 
-const site = process.env.SITE_URL || 'http://127.0.0.1:4321';
+const site = process.env.SITE_URL || 'https://superkey.apps.grok.bot';
 
 export default defineConfig({
   site,
