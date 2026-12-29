@@ -1,35 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import DesktopStage from '../components/DesktopStage.astro';
+import Subscribe from '../components/Subscribe.astro';
 import { getPublishedPosts } from '../lib/posts';
 import { SITE } from '../lib/site';
 
 const posts = await getPublishedPosts();
+const [featured, ...rest] = posts;
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description} canonicalPath="/">
   <div class="wrap">
     <section class="hero">
-      <p class="kicker">Independent notes · United Kingdom</p>
-      <h1>A desk for people learning Omarchy.</h1>
-      <p class="lede">
-        Super Desk is a small blog about Omarchy: the Arch Linux desktop DHH built around Hyprland,
-        a keyboard-first workflow, and a system you can actually reshape. Start with the four notes below.
-      </p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="/posts">Read the notes</a>
-        <a class="button button-ghost" href="/about">About this desk</a>
+      <div>
+        <p class="kicker">Independent journal · United Kingdom</p>
+        <h1>The Super key is the <em>whole interface.</em></h1>
+        <p class="lede">
+          Superkey is a notebook on Omarchy: the Arch Linux desktop DHH built around Hyprland,
+          a keyboard-first workflow, and a system you can still open up and change.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href={featured ? `/posts/${featured.id}` : '/posts'}>Read the latest note</a>
+          <a class="button button-ghost" href="/posts">All posts</a>
+        </div>
       </div>
+      <DesktopStage />
     </section>
 
-    <section aria-labelledby="latest-heading">
-      <div class="section-head">
-        <h2 id="latest-heading">Latest notes</h2>
-        <a href="/posts">All posts</a>
-      </div>
-      <div class="post-grid">
-        {posts.map((post) => <PostCard post={post} />)}
-      </div>
-    </section>
+    {featured && (
+      <section aria-labelledby="featured-heading">
+        <div class="section-head">
+          <h2 id="featured-heading">Latest</h2>
+          <a href="/posts">Archive</a>
+        </div>
+        <PostCard post={featured} featured />
+        <div class="post-grid">
+          {rest.map((post) => <PostCard post={post} />)}
+        </div>
+      </section>
+    )}
+
+    <Subscribe />
   </div>
 </BaseLayout>

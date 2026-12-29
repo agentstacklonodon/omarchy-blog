@@ -33,6 +33,28 @@ export async function getPublishedPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+export function adjacentPosts(posts: Post[], id: string): { previous?: Post; next?: Post } {
+  const index = posts.findIndex((post) => post.id === id);
+  return {
+    next: index > 0 ? posts[index - 1] : undefined,
+    previous: index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined,
+  };
+}
+
+export function relatedPosts(posts: Post[], post: Post, limit = 2): Post[] {
+  const tags = new Set(post.data.tags.map(tagSlug));
+  const scored = posts
+    .filter((item) => item.id !== post.id)
+    .map((item) => ({
+      item,
+      score:
+        item.data.tags.filter((tag) => tags.has(tagSlug(tag))).length +
+        (item.data.category === post.data.category ? 1 : 0),
+    }))
+    .sort((a, b) => b.score - a.score || b.item.data.pubDate.valueOf() - a.item.data.pubDate.valueOf());
+  return scored.slice(0, limit).map((entry) => entry.item);
+}
+
 export function collectTags(posts: Post[]): { tag: string; slug: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const post of posts) {

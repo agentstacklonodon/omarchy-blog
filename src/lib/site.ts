@@ -1,8 +1,8 @@
 export const SITE = {
-  name: 'Super Desk',
-  tagline: 'Field notes on Omarchy',
+  name: 'Superkey',
+  tagline: 'Notes on Omarchy',
   description:
-    'An independent blog about Omarchy, the opinionated Arch Linux and Hyprland desktop by DHH. Written by Richard Franklin in the UK.',
+    'An independent journal about Omarchy, the opinionated Arch Linux and Hyprland desktop by DHH. Written by Richard Franklin in the UK.',
   author: 'Richard Franklin',
   locale: 'en-GB',
   location: 'United Kingdom',
