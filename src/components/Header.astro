@@ -1,0 +1,37 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { SITE } from '../lib/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/posts', label: 'Posts' },
+  { href: '/tags', label: 'Tags' },
+  { href: '/about', label: 'About' },
+];
+
+function isCurrent(href: string) {
+  if (href === '/') return path === '/';
+  return path === href || path.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <img src="/logo.svg" width="34" height="34" alt="" />
+      <span>
+        <span class="brand-name">{SITE.name}</span>
+        <span class="brand-tag">{SITE.tagline}</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
+      ))}
+      <a href="/rss.xml">RSS</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>

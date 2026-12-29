@@ -1,0 +1,29 @@
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  Light
+</button>
+
+<script>
+  const storageKey = 'super-desk-theme';
+
+  function currentTheme(): 'dark' | 'light' {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme: 'dark' | 'light') {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(storageKey, theme);
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+      const next = theme === 'dark' ? 'light' : 'dark';
+      button.textContent = next === 'light' ? 'Light' : 'Dark';
+      button.setAttribute('aria-label', `Switch to ${next} theme`);
+    });
+  }
+
+  applyTheme(currentTheme());
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+    });
+  });
+</script>
