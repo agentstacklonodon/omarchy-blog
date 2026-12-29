@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { SITE } from '../lib/site';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} canonicalPath="/">
+  <div class="wrap">
+    <section class="hero">
+      <p class="kicker">Independent notes · United Kingdom</p>
+      <h1>A desk for people learning Omarchy.</h1>
+      <p class="lede">
+        Super Desk is a small blog about Omarchy: the Arch Linux desktop DHH built around Hyprland,
+        a keyboard-first workflow, and a system you can actually reshape. Start with the four notes below.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/posts">Read the notes</a>
+        <a class="button button-ghost" href="/about">About this desk</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="latest-heading">
+      <div class="section-head">
+        <h2 id="latest-heading">Latest notes</h2>
+        <a href="/posts">All posts</a>
+      </div>
+      <div class="post-grid">
+        {posts.map((post) => <PostCard post={post} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title="About"
+  description="Super Desk is Richard Franklin's independent blog about Omarchy, written from the United Kingdom."
+  canonicalPath="/about"
+>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="kicker">The desk</p>
+      <h1>About Super Desk</h1>
+      <p>
+        I am {SITE.author}, writing from the {SITE.location}. Super Desk is a personal side project:
+        a notebook for learning Omarchy properly, and for writing down the bits that are easy to get wrong.
+      </p>
+    </header>
+
+    <div class="about-grid">
+      <div class="prose">
+        <p>
+          Omarchy is DHH's opinionated Linux desktop. It starts from Arch, puts Hyprland in charge of the windows,
+          and uses Quickshell for the shell around them. The pitch is omakase: someone else has already chosen the
+          tools, tuned the defaults, and made the machine look finished. You can still change everything.
+        </p>
+        <p>
+          This site is not the official manual, and it is not affiliated with Omarchy, DHH, 37signals, or the
+          Omacom Foundation. When a detail matters — the installer, a keybinding, a config path — I check it
+          against <a href="https://omarchy.org">omarchy.org</a>, the <a href="https://omarchy.org/manual/">Omarchy manual</a>, and the source at <a href="https://github.com/omacom/omarchy">github.com/omacom/omarchy</a>.
+          Older links still point at <a href="https://github.com/basecamp/omarchy">github.com/basecamp/omarchy</a>.
+        </p>
+        <p>
+          Omarchy moves quickly. These notes were written against the public manual in late December 2026,
+          when the site was shipping Omarchy 4.6.3 for x86, ARM, and Snapdragon machines, and a separate
+          installer for Apple Silicon. If a menu label or a hotkey has shifted, trust the manual and <code>Super + K</code> on the machine in front of you.
+        </p>
+        <h2>How the notes are written</h2>
+        <p>
+          Each post is a Markdown file in the site repository. That keeps the writing plain, the history readable,
+          and the blog easy to rebuild. There is an <a href="/rss.xml">RSS feed</a> if you would rather not
+          check back by hand.
+        </p>
+        <h2>What you will not find here</h2>
+        <p>
+          No invented features, no copied manual pages, and no pretence that one person's desk is the right desk
+          for everyone. If you are about to wipe a drive, read the official getting-started chapter first.
+        </p>
+      </div>
+      <aside class="panel">
+        <h2>Start here</h2>
+        <ul>
+          <li><a href="/posts/what-omarchy-is">What Omarchy is</a></li>
+          <li><a href="/posts/installing-omarchy">Installing Omarchy</a></li>
+          <li><a href="/posts/hyprland-keybindings">Keybindings and workflow</a></li>
+          <li><a href="/posts/themes-and-dotfiles">Themes and dotfiles</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
