@@ -1,0 +1,97 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { formatDate, getPublishedPosts, readingTime, tagSlug } from '../../lib/posts';
+import { SITE, absoluteUrl } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const minutes = readingTime(post.body);
+const allPosts = await getPublishedPosts();
+const related = allPosts.filter((item) => item.id !== post.id).slice(0, 2);
+const toc = headings.filter((heading) => heading.depth === 2);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  author: {
+    '@type': 'Person',
+    name: SITE.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+  mainEntityOfPage: absoluteUrl(`/posts/${post.id}`, Astro.site),
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  canonicalPath={`/posts/${post.id}`}
+  type="article"
+  publishedTime={post.data.pubDate}
+  modifiedTime={post.data.updatedDate ?? post.data.pubDate}
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <article class="article">
+      <header class="article-header">
+        <p class="kicker">{post.data.category}</p>
+        <h1>{post.data.title}</h1>
+        <p class="dek">{post.data.description}</p>
+        <p class="meta">
+          <span>{SITE.author}</span>
+          <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+          <span>{minutes} min read</span>
+        </p>
+        <div class="tags">
+          {post.data.tags.map((tag) => (
+            <a class="tag" href={`/tags/${tagSlug(tag)}`}>{tag}</a>
+          ))}
+        </div>
+      </header>
+
+      {toc.length > 0 && (
+        <nav class="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>
+            {toc.map((heading) => (
+              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="related-heading">
+        <div class="section-head">
+          <h2 id="related-heading">Keep reading</h2>
+          <a href="/posts">All posts</a>
+        </div>
+        <div class="post-grid">
+          {related.map((item) => <PostCard post={item} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>

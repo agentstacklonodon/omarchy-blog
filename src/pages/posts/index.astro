@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Posts"
+  description="Every Super Desk note on Omarchy: what it is, how to install it, how to drive it, and how to make it yours."
+  canonicalPath="/posts"
+>
+  <div class="wrap">
+    <header class="page-intro">
+      <p class="kicker">Archive</p>
+      <h1>Posts</h1>
+      <p>Four field notes to start with, written against the current Omarchy manual rather than memory.</p>
+    </header>
+    <div class="post-grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </div>
+</BaseLayout>
