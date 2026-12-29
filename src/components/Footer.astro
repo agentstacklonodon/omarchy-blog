@@ -3,14 +3,20 @@ import { SITE } from '../lib/site';
 ---
 
 <footer class="site-footer">
-  <div class="wrap footer-row">
-    <p>
-      {SITE.name} is an independent notebook by {SITE.author}. It is not affiliated with Omarchy, DHH, or the Omacom Foundation.
-    </p>
-    <p class="footer-links">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">{SITE.name}</p>
+      <p>
+        An independent journal by {SITE.author}. It is not affiliated with Omarchy, DHH, or the Omacom Foundation.
+      </p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/posts">Posts</a>
+      <a href="/tags">Tags</a>
+      <a href="/about">About</a>
       <a href="/rss.xml">RSS</a>
       <a href="https://omarchy.org">omarchy.org</a>
       <a href="https://omarchy.org/manual/">Manual</a>
-    </p>
+    </nav>
   </div>
 </footer>

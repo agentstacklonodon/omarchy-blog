@@ -20,18 +20,20 @@ function isCurrent(href: string) {
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/">
-      <img src="/logo.svg" width="34" height="34" alt="" />
+      <img src="/logo.svg" width="36" height="36" alt="" />
       <span>
         <span class="brand-name">{SITE.name}</span>
         <span class="brand-tag">{SITE.tagline}</span>
       </span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      {links.map((link) => (
-        <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
-      ))}
-      <a href="/rss.xml">RSS</a>
+    <div class="header-end">
+      <nav class="nav" aria-label="Primary">
+        {links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>{link.label}</a>
+        ))}
+        <a href="/rss.xml">RSS</a>
+      </nav>
       <ThemeToggle />
-    </nav>
+    </div>
   </div>
 </header>

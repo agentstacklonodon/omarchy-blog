@@ -1,6 +1,7 @@
 ---
 import type { Post } from '../lib/posts';
 import { formatDate, readingTime, tagSlug } from '../lib/posts';
+import PostCover from './PostCover.astro';
 
 interface Props {
   post: Post;
@@ -13,14 +14,12 @@ const Heading = featured ? 'h2' : 'h3';
 ---
 
 <article class:list={['post-card', { featured }]}>
-  <div class="chrome" aria-hidden="true">
-    <span class="dot"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-    <span class="chrome-label">{post.data.category}</span>
-  </div>
+  <a class="cover-link" href={`/posts/${post.id}`} tabindex="-1" aria-hidden="true">
+    <PostCover slug={post.id} title={post.data.title} />
+  </a>
   <div class="card-body">
     <p class="meta">
+      <span class="category">{post.data.category}</span>
       <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
       <span>{minutes} min read</span>
     </p>
