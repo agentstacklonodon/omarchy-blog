@@ -9,6 +9,6 @@ export const SITE = {
 };
 
 export function absoluteUrl(path: string, site: URL | undefined): string {
-  const base = site ?? new URL('https://superkey.apps.grok.bot');
+  const base = site ?? new URL('https://omarchy-blog.vercel.app');
   return new URL(path, base).href;
 }

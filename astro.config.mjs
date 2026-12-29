@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { remarkKeys } from './src/lib/remark-keys.mjs';
 
-const site = process.env.SITE_URL || 'https://superkey.apps.grok.bot';
+const site = process.env.SITE_URL || 'https://omarchy-blog.vercel.app';
 
 export default defineConfig({
   site,
