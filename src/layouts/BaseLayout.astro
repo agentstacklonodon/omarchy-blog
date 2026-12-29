@@ -61,7 +61,7 @@ const rssUrl = absoluteUrl('/rss.xml', Astro.site);
     <script is:inline>
       (function () {
         try {
-          var stored = localStorage.getItem('super-desk-theme');
+          var stored = localStorage.getItem('superkey-theme');
           if (stored === 'light' || stored === 'dark') {
             document.documentElement.dataset.theme = stored;
           }
@@ -76,5 +76,36 @@ const rssUrl = absoluteUrl('/rss.xml', Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-frame')) return;
+        const frame = document.createElement('div');
+        frame.className = 'code-frame';
+        const bar = document.createElement('div');
+        bar.className = 'code-bar';
+        const label = document.createElement('span');
+        const code = pre.querySelector('code');
+        label.textContent = pre.dataset.language || code?.dataset.language || 'code';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy-button';
+        button.textContent = 'Copy';
+        button.addEventListener('click', async () => {
+          const text = pre.innerText;
+          try {
+            await navigator.clipboard.writeText(text);
+            button.textContent = 'Copied';
+            window.setTimeout(() => {
+              button.textContent = 'Copy';
+            }, 1400);
+          } catch {
+            button.textContent = 'Select and copy';
+          }
+        });
+        bar.append(label, button);
+        pre.replaceWith(frame);
+        frame.append(bar, pre);
+      });
+    </script>
   </body>
 </html>
