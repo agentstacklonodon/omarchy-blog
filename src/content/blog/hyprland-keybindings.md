@@ -13,6 +13,8 @@ Omarchy's speed is not a secret animation setting. It is a small set of keys, us
 
 This note follows the official [Navigation](https://omarchy.org/manual/navigation/) and [Hotkeys](https://omarchy.org/manual/hotkeys/) chapters. Bindings can change between releases. On the machine itself, `Super + K` is the live list.
 
+> **If you blank.** Press `Super + K`. The list on the machine beats any written note, including this one.
+
 ## Learn the planes before the individual keys
 
 `Super` is the centre of the map: the Windows key on a PC, the Command key on a Mac. Omarchy groups hotkeys by modifier, and each group has a job. Once you know the planes, you can often guess where a command lives.

@@ -13,6 +13,8 @@ Installing Omarchy is short. Preparing for it is the part worth doing slowly. A 
 
 This walkthrough follows the official [Getting Started](https://omarchy.org/manual/getting-started/) and [Dual Boot Install](https://omarchy.org/manual/dual-boot-install/) chapters, checked against [omarchy.org](https://omarchy.org) in late December 2026. Omarchy moves quickly. If a version number or a menu label has changed, trust the live site.
 
+> **Before you confirm a disk.** A full-disk install wipes the drive you select, and every install is encrypted. Read the getting-started chapter before you continue.
+
 ## 1. Decide which computer this is for
 
 Omarchy is not one download. Pick the image for the machine:

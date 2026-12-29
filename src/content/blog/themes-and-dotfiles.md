@@ -11,6 +11,8 @@ category: Customising
 
 Omarchy is opinionated, and it is also meant to be changed. The safe way to change it is narrower than "edit whatever you find." Your changes belong in `~/.config`. The files under `/usr/share/omarchy` belong to Omarchy, and an update will put them back. Once that split is clear, themes, keybindings, and small personal scripts stop feeling risky.
 
+> **Keep your edits in `~/.config`.** Files under `/usr/share/omarchy` belong to the package, and an update will restore them.
+
 This note follows the official chapters on [Themes](https://omarchy.org/manual/themes/), [Making your own theme](https://omarchy.org/manual/making-your-own-theme/), and [Dotfiles](https://omarchy.org/manual/dotfiles/).
 
 ## A theme changes the whole desk

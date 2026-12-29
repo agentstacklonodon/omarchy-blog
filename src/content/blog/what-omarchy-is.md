@@ -27,6 +27,8 @@ The first screen is not a pile of desktop icons. The manual's navigation chapter
 
 `Super` is the Windows key on a PC keyboard, and the Command key on a Mac keyboard. Nearly every hotkey hangs off it. The terminal is `Super + Return`. The browser is `Super + Shift + Return`. If you forget a binding, `Super + K` shows the list. That one shortcut is the one the "coming from Mac or Windows" chapter says you actually have to memorise.
 
+> **Remember.** `Super + K` is the binding to learn first. The rest of the map can be looked up from there.
+
 The same controls are available from a terminal, which is useful once you start changing the machine rather than only using it:
 
 ```bash
